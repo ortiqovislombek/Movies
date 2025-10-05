@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kino Sayt | Film Qo'shish</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0c10;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #1f2833;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #66fcf1;
+            font-size: 24px;
+        }
+
+        header nav a {
+            color: #c5c6c7;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            color: #66fcf1;
+        }
+
+        .form-container {
+            background: #1f2833;
+            padding: 30px;
+            width: 500px;
+            margin: 50px auto;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #000;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #66fcf1;
+        }
+
+        .form-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-container input,
+        .form-container select,
+        .form-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-container button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #45a29e;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background: #66fcf1;
+            color: #0b0c10;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #1f2833;
+            color: #c5c6c7;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-solid fa-film"></i> Kino Sayt</h1>
+        <nav>
+            <a href="/">Bosh sahifa</a>
+            <a href="{%url 'addmovi'%}">Film qo'shish</a>
+        </nav>
+    </header>
+
+    <div class="form-container">
+        <h2>Yangi Film Qo'shish</h2>
+        <form method="POST" action="{%url 'addmovi'%}" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <label for="title">Film nomi:</label>
+            <input type="text" id="title" name="title" placeholder="Masalan: Interstellar" required>
+
+            <label for="desc">Film tavsifi:</label>
+            <textarea id="desc" name="desc" rows="4" placeholder="Film haqida qisqacha ma'lumot" required></textarea>
+
+            <label for="country">Davlat:</label>
+            <input type="text" id="country" name="country" placeholder="Masalan: AQSh" required>
+
+            <label for="director">Rejissyor:</label>
+            <input type="text" id="director" name="director" placeholder="Masalan: Christopher Nolan" required>
+
+            <label for="year">Yil:</label>
+            <input type="number" id="year" name="year" placeholder="Masalan: 2014" required>
+
+            <label for="genre">Janr:</label>
+            <select id="genre" name="genre" required>
+                <option value="">Janr tanlang</option>
+                <option value="fantastika">Fantastika</option>
+                <option value="ilmiy_fantastika">Ilmiy fantastika</option>
+                <option value="kriminal">Kriminal</option>
+                <option value="qorqinchli">Qo‘rqinchli</option>
+                <option value="dokumental">Dokumental</option>
+            </select>
+
+            <label for="video">Video fayl:</label>
+            <input type="file" id="video" name="video" accept="video/mp4" required>
+
+            <button type="submit"><i class="fa-solid fa-plus"></i> Film qo‘shish</button>
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2025 Kino Sayt — Barcha huquqlar himoyalangan.
+    </footer>
+
+</body>
+</html>

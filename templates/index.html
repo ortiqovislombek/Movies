@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kino Sayt | Barcha filmlar bir joyda</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0c10;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #1f2833;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #66fcf1;
+            font-size: 24px;
+        }
+
+        header nav a {
+            color: #c5c6c7;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            color: #66fcf1;
+        }
+
+        .search-bar {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .search-bar input {
+            width: 60%;
+            padding: 10px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            background: #45a29e;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #66fcf1;
+            color: #0b0c10;
+        }
+
+        /* GRID TARTIB (to‘g‘rilangan) */
+        .movies {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* har qatorda 4 ta kino */
+            gap: 25px;
+            padding: 20px 50px;
+        }
+
+        /* Responsiv holatlar */
+        @media (max-width: 1000px) {
+            .movies {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .movies {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .movies {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .movie {
+            background: #1f2833;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 10px #000;
+            transition: 0.3s;
+        }
+
+        .movie:hover {
+            transform: scale(1.03);
+        }
+
+        .movie img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-info h3 {
+            margin: 0;
+            color: #66fcf1;
+            font-size: 18px;
+        }
+
+        .movie-info p {
+            font-size: 14px;
+            color: #c5c6c7;
+        }
+
+        .add-btn {
+            display: block;
+            text-align: center;
+            background: #45a29e;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 40px auto;
+            width: 200px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #66fcf1;
+            color: #0b0c10;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #1f2833;
+            color: #c5c6c7;
+            margin-top: 30px;
+        }
+        /*  */
+  .movie-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px;
+    width: 300px;
+    display: flex;            /* flex ishlatamiz */
+    flex-direction: column;   /* vertikal joylashuv */
+    box-sizing: border-box;
+    height: 400px;            /* card balandligini belgilash */
+}
+
+.movie-info h4 {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.movie-actions {
+    margin-top: auto;        /* tugmalarni pastga itaradi */
+    display: flex;
+    justify-content: space-between; /* chap/o‘ng tugmalar */
+    
+    
+
+
+}
+
+
+.btn-edit, .btn-delete {
+    padding: 4px 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.btn-edit { background-color: #4CAF50; color: white; }
+.btn-delete { background-color: #f44336; color: white; }
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-solid fa-film"></i> Kino Sayt</h1>
+        <nav>
+            <a href="#">Bosh sahifa</a>
+            <a href="#">Janrlar</a>
+            <a href="#">Yangilar</a>
+            <a href="#">Aloqa</a>
+        </nav>
+    </header>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Film nomini kiriting...">
+        <button><i class="fa-solid fa-magnifying-glass"></i> Qidirish</button>
+    </div>
+
+    <section class="movies">
+    {% for i in Movie %}
+    <div class="movie">
+        {% if i.video %}
+                <video width="100%" height="250" controls>
+                <source src="{{ i.video.url }}" type="video/mp4">
+                Sizning brauzeringiz video formatni qo‘llab-quvvatlamaydi.
+                </video>
+        {% else %}
+            <p>Video mavjud emas</p>
+        {% endif %}
+
+        <div class="movie-info ">
+            <h3>{{ i.title }}</h3>
+            <p ><strong>Janr:</strong> {{ i.ganre }}</p>
+            <p><strong>Davlat:</strong> {{ i.country }}</p>
+            <p><strong>Rejissyor:</strong> {{ i.director }}</p>
+            <p><strong>Yili:</strong> {{ i.year }}</p>
+            <p>{{ i.desc|truncatechars:100 }}</p>
+        </div>
+        <div class="movie-actions">
+        <a href="{% url 'editmovie' i.id%}" class="btn-edit">Tahrirlash</a>
+        <a href="{%url 'delete_movie' i.id%}" class="btn-delete" onclick="return confirm('Rostdan o‘chirmoqchimisiz?');">O‘chirish</a>
+        </div>
+    </div>
+    {% endfor %}
+
+       
+    </section>
+
+    
+<a href="{% url 'addmovi' %}" class="add-btn">
+    <i class="fa-solid fa-plus"></i> Film qo‘shish
+</a>
+
+    <footer>
+        &copy; 2025 Kino Sayt — Barcha huquqlar himoyalangan.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Filmni tahrirlash</title>
+<style>
+    /* UMUMIY SOZLAMALAR */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #0d1117; /* qorong'i zamonaviy fon */
+        color: #e0e0e0;
+        line-height: 1.6;
+    }
+
+    a { text-decoration: none; }
+
+    /* NAVBAR */
+    header {
+        background: #161b22;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 50px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+
+    header h1 {
+        color: #ff7f50;
+        font-size: 24px;
+    }
+
+    nav a {
+        color: #b0b0b0;
+        margin-left: 25px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #ff7f50;
+    }
+
+    /* MAIN */
+    main {
+        display: flex;
+        justify-content: center; /* formni markazlashtiramiz */
+        padding: 40px 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #ff7f50;
+        margin-bottom: 25px;
+    }
+
+    /* FORM */
+    form {
+        background: #1e222b; /* biroz ochroq fon */
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.5);
+        width: 100%;
+        max-width: 550px; /* form kengligi */
+    }
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #f0f0f0;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        border: 1px solid #ff7f50;
+        background: #2a2e3c;
+        color: #fff;
+        font-size: 15px;
+    }
+
+    input::placeholder, textarea::placeholder {
+        color: #aaa;
+    }
+
+    /* TUGMALAR */
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+    button, .cancel-btn {
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        border: none;
+    }
+
+    button {
+        background: linear-gradient(135deg, #ff7f50, #ff6347);
+        color: #fff;
+    }
+
+    button:hover {
+        background: linear-gradient(135deg, #ff6347, #ff7f50);
+    }
+
+    .cancel-btn {
+        background: #555;
+        color: #fff;
+        text-align: center;
+        line-height: 38px;
+    }
+
+    .cancel-btn:hover {
+        background: #ff7f50;
+        color: #fff;
+    }
+
+    /* VIDEO PREVIEW */
+    #videoPreview {
+        width: 100%;
+        max-height: 250px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        display: none;
+        object-fit: cover;
+        background: #111;
+    }
+
+    /* RESPONSIV */
+    @media (max-width: 600px) {
+        header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        nav a {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+
+        form {
+            padding: 25px 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Kino Sayt</h1>
+    <nav>
+        <a href="{% url 'home'%}">Bosh sahifa</a>
+        <a href="{% url 'addmovi'%}">Kino qo‘shish</a>
+       <a href="">Tahrirlash</a>
+
+    </nav>
+</header>
+
+<main>
+ 
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2>Filmni tahrirlash</h2>
+
+    <label>Film nomi:</label>
+    <input type="text" name="title" value="{{ movie.title }}" required>
+
+    <label>Film tavsifi:</label>
+    <textarea name="desc" rows="4" required>{{ movie.desc }}</textarea>
+
+    <label>Davlat:</label>
+    <input type="text" name="country" value="{{ movie.country }}" required>
+
+    <label>Rejissyor:</label>
+    <input type="text" name="director" value="{{ movie.director }}" required>
+
+    <label>Yil:</label>
+    <input type="number" name="year" value="{{ movie.year }}" required>
+
+    <label>Janr:</label>
+    <select name="genre" required>
+        <option value="">Janr tanlang</option>
+        <option value="fantastika" {% if movie.ganre == 'fantastika' %}selected{% endif %}>Fantastika</option>
+        <option value="ilmiy_fantastika" {% if movie.ganre == 'ilmiy_fantastika' %}selected{% endif %}>Ilmiy fantastika</option>
+        <option value="kriminal" {% if movie.ganre == 'kriminal' %}selected{% endif %}>Kriminal</option>
+        <option value="qorqinchli" {% if movie.ganre == 'qorqinchli' %}selected{% endif %}>Qo‘rqinchli</option>
+        <option value="dokumental" {% if movie.ganre == 'dokumental' %}selected{% endif %}>Dokumental</option>
+    </select>
+
+    <label>Video fayl:</label>
+    <input type="file" name="video" accept="video/mp4" onchange="previewVideo(event)">
+    {% if movie.video %}
+        <video id="videoPreview" controls>
+            <source src="{{ movie.video.url }}" type="video/mp4">
+        </video>
+    {% endif %}
+
+    <div class="form-buttons">
+        <button type="submit">Saqlash</button>
+        <a href="{% url 'home' %}" class="cancel-btn">Bekor qilish</a>
+    </div>
+</form>
+
+     
+</main>
+
+<script>
+    function previewVideo(event){
+        const video = document.getElementById('videoPreview');
+        video.src = URL.createObjectURL(event.target.files[0]);
+        video.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
